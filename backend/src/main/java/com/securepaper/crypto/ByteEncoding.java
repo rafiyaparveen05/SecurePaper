@@ -15,7 +15,7 @@ import java.util.Optional;
  * Keys, shares and ciphertext are raw bytes. To store them in PostgreSQL or send
  * them over JSON we turn bytes into Base64 text, and back again.
  */
-public class Base64Demo {
+public class ByteEncoding {
 
     /** A record is an immutable data holder. Later: one Shamir share = index + bytes. */
     record Share(int index, byte[] data) {
@@ -93,7 +93,7 @@ public class Base64Demo {
         } catch (IllegalArgumentException e) {
             System.out.println("\nCaught exception: " + e.getMessage());
         }
-        System.out.println("Optional good : " + tryFromBase64(encoded).map(Base64Demo::toText).orElse("<invalid>"));
-        System.out.println("Optional bad  : " + tryFromBase64(bad).map(Base64Demo::toText).orElse("<invalid>"));
+        System.out.println("Optional good : " + tryFromBase64(encoded).map(ByteEncoding::toText).orElse("<invalid>"));
+        System.out.println("Optional bad  : " + tryFromBase64(bad).map(ByteEncoding::toText).orElse("<invalid>"));
     }
 }
